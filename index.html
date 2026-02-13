@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Big Goblins Clan Events Manager</title>
+      <style>
+                * {
+                              margin: 0;
+                              padding: 0;
+                              box-sizing: border-box;
+                }
+
+                body {
+                              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                              background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                              color: #fff;
+                              min-height: 100vh;
+                              padding: 20px;
+                }
+
+                .container {
+                              max-width: 1000px;
+                              margin: 0 auto;
+                }
+
+                h1 {
+                              text-align: center;
+                              margin-bottom: 30px;
+                              font-size: 2.5em;
+                              background: linear-gradient(45deg, #00d4ff, #0099ff);
+                              -webkit-background-clip: text;
+                              -webkit-text-fill-color: transparent;
+                              background-clip: text;
+                }
+
+                .form-section {
+                              background: rgba(255, 255, 255, 0.05);
+                              backdrop-filter: blur(10px);
+                              border-radius: 15px;
+                              padding: 25px;
+                              margin-bottom: 30px;
+                              border: 1px solid rgba(255, 255, 255, 0.1);
+                }
+
+                .form-group {
+                              margin-bottom: 15px;
+                }
+
+                label {
+                              display: block;
+                              margin-bottom: 8px;
+                              font-weight: 600;
+                              color: #00d4ff;
+                }
+
+                input, textarea {
+                              width: 100%;
+                              padding: 12px;
+                              border: 1px solid rgba(255, 255, 255, 0.2);
+                              border-radius: 8px;
+                              background: rgba(255, 255, 255, 0.05);
+                              color: #fff;
+                              font-size: 1em;
+                              transition: all 0.3s ease;
+                }
+
+                input:focus, textarea:focus {
+                              outline: none;
+                              border-color: #00d4ff;
+                              background: rgba(255, 255, 255, 0.1);
+                              box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+                }
+
+                textarea {
+                              resize: vertical;
+                              min-height: 80px;
+                }
+
+                .button-group {
+                              display: flex;
+                              gap: 10px;
+                              margin-top: 20px;
+                }
+
+                button {
+                              padding: 12px 24px;
+                              border: none;
+                              border-radius: 8px;
+                              font-weight: 600;
+                              cursor: pointer;
+                              transition: all 0.3s ease;
+                              font-size: 1em;
+                }
+
+                .btn-primary {
+                              background: linear-gradient(45deg, #00d4ff, #0099ff);
+                              color: #000;
+                              flex: 1;
+                }
+
+                .btn-primary:hover {
+                              transform: translateY(-2px);
+                              box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+                }
+
+                .btn-secondary {
+                              background: rgba(255, 255, 255, 0.1);
+                              color: #fff;
+                              border: 1px solid rgba(255, 255, 255, 0.2);
+                }
+
+                .btn-secondary:hover {
+                              background: rgba(255, 255, 255, 0.15);
+                }
+
+                .btn-delete {
+                              background: #ff4757;
+                              color: #fff;
+                }
+
+                .btn-delete:hover {
+                              background: #ff3838;
+                              transform: translateY(-2px);
+                }
+
+                .btn-edit {
+                              background: #ffa502;
+                              color: #fff;
+                }
+
+                .btn-edit:hover {
+                              background: #ff8800;
+                }
+
+                .events-list {
+                              display: grid;
+                              gap: 20px;
+                }
+
+                .event-card {
+                              background: rgba(255, 255, 255, 0.05);
+                              backdrop-filter: blur(10px);
+                              border-radius: 15px;
+                              padding: 20px;
+                              border: 1px solid rgba(255, 255, 255, 0.1);
+                              transition: all 0.3s ease;
+                }
+
+                .event-card:hover {
+                              border-color: rgba(0, 212, 255, 0.5);
+                              box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+                }
+
+                .event-card h3 {
+                              color: #00d4ff;
+                              margin-bottom: 10px;
+                              font-size: 1.3em;
+                }
+
+                .event-card p {
+                              margin-bottom: 8px;
+                              color: #ccc;
+                }
+
+                .event-card strong {
+                              color: #00d4ff;
+                }
+
+                .event-actions {
+                              display: flex;
+                              gap: 10px;
+                              margin-top: 15px;
+                }
+
+                .event-actions button {
+                              flex: 1;
+                              padding: 8px 12px;
+                              font-size: 0.9em;
+                }
+
+                .status {
+                              padding: 15px;
+                              border-radius: 8px;
+                              margin-bottom: 20px;
+                              display: none;
+                }
+
+                .status.show {
+                              display: block;
+                }
+
+                .status.success {
+                              background: rgba(76, 175, 80, 0.2);
+                              border: 1px solid #4caf50;
+                              color: #a5d6a7;
+                }
+
+                .status.error {
+                              background: rgba(244, 67, 54, 0.2);
+                              border: 1px solid #f44336;
+                              color: #ef9a9a;
+                }
+
+                .loading {
+                              text-align: center;
+                              padding: 20px;
+                              color: #00d4ff;
+                }
+            </style>
+  </head>
+  <body>
+        <div class="container">
+                  <h1>🏰 Big Goblins Clan Events</h1>
+                
+                <div id="status" class="status"></div>div>
+                
+                <div class="form-section">
+                            <h2 style="color: #00d4ff; margin-bottom: 20px;">Add New Event</h2>
+                            <form id="eventForm">
+                                            <div class="form-group">
+                                                                <label for="eventName">Event Name *</label>label>
+                                                                <input type="text" id="eventName" required>
+                                            </div>div>
+                                            <div class="form-group">
+                                                                <label for="eventDate">Date & Time *</label>label>
+                                                                <input type="text" id="eventDate" placeholder="e.g., Feb 15, 2026 8PM" required>
+                                            </div>div>
+                                            <div class="form-group">
+                                                                <label for="eventDescription">Description *</label>label>
+                                                                <textarea id="eventDescription" required></textarea>
+                                            </div>div>
+                                            <div class="button-group">
+                                                                <button type="submit" class="btn-primary">Add Event</button>button>
+                                                                <button type="button" class="btn-secondary" onclick="clearForm()">Clear</button>button>
+                                            </div>div>
+                            </form>form>
+                </div>div>
+                
+                <div class="form-section">
+                            <h2 style="color: #00d4ff; margin-bottom: 20px;">Current Events</h2>
+                            <div id="eventsList" class="events-list">
+                                            <div class="loading">Loading events...</div>div>
+                            </div>div>
+                </div>div>
+        </div>div>
+      
+      <script>
+                const GITHUB_TOKEN = 'github_pat_11B5XYDFA0K5BnQ2Xonrk0_g5RUmTI1aCs1Ql2z:k1Tr9C1KH51RuRvE2hOUd0xD2FC66UZhXuV+i';
+                const REPO = 'bgrsrl/big-goblins-events';
+                const FILE_PATH = 'events.json';
+                const API_URL = `https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`;
+
+                let events = [];
+                let fileSha = '';
+
+                // Load events on page load
+                document.addEventListener('DOMContentLoaded', loadEvents);
+                document.getElementById('eventForm').addEventListener('submit', handleAddEvent);
+
+                async function loadEvents() {
+                              try {
+                                                const response = await fetch(API_URL, {
+                                                                      headers: {
+                                                                                                'Authorization': `token ${GITHUB_TOKEN}`,
+                                                                                                'Accept': 'application/vnd.github.v3+json'
+                                                                        }
+                                                });
+
+                                                if (!response.ok) throw new Error('Failed to load events');
+
+                                                const data = await response.json();
+                                                fileSha = data.sha;
+
+                                                const content = atob(data.content);
+                                                events = JSON.parse(content);
+
+                                                renderEvents();
+                              } catch (error) {
+                                                showStatus('Error loading events: ' + error.message, 'error');
+                                                console.error(error);
+                              }
+                }
+
+                function renderEvents() {
+                              const eventsList = document.getElementById('eventsList');
+
+                              if (events.length === 0) {
+                                                eventsList.innerHTML = '<p style="text-align: center; color: #999;">No events yet. Add one above!</p>';
+                                                return;
+                              }
+
+                              eventsList.innerHTML = events.map((event, index) => `
+                                              <div class="event-card">
+                                                                  <h3>${event.name}</h3>
+                                                                                      <p><strong>📅 Date:</strong> ${event.date}</p>
+                                                                                                          <p><strong>📝 Description:</strong> ${event.description}</p>
+                                                                                                                              <div class="event-actions">
+                                                                                                                                                      <button class="btn-delete" onclick="deleteEvent(${index})">Delete</button>
+                                                                                                                                                                              <button class="btn-edit" onclick="editEvent(${index})">Edit</button>
+                                                                                                                                                                                                  </div>
+                                                                                                                                                                                                                  </div>
+                                                                                                                                                                                                                              `).join('');
+                }
+
+                async function handleAddEvent(e) {
+                              e.preventDefault();
+
+                              const name = document.getElementById('eventName').value;
+                              const date = document.getElementById('eventDate').value;
+                              const description = document.getElementById('eventDescription').value;
+
+                              if (!name || !date || !description) {
+                                                showStatus('Please fill in all fields', 'error');
+                                                return;
+                              }
+
+                              events.push({ name, date, description });
+                              await saveEvents();
+
+                              clearForm();
+                              renderEvents();
+                              showStatus('Event added successfully!', 'success');
+                }
+
+                function editEvent(index) {
+                              const event = events[index];
+                              document.getElementById('eventName').value = event.name;
+                              document.getElementById('eventDate').value = event.date;
+                              document.getElementById('eventDescription').value = event.description;
+
+                              events.splice(index, 1);
+                              renderEvents();
+
+                              window.scrollTo(0, 0);
+                              showStatus('Editing event - Add it again with updated info', 'success');
+                }
+
+                async function deleteEvent(index) {
+                              if (confirm('Are you sure you want to delete this event?')) {
+                                                events.splice(index, 1);
+                                                await saveEvents();
+                                                renderEvents();
+                                                showStatus('Event deleted successfully!', 'success');
+                              }
+                }
+
+                async function saveEvents() {
+                              try {
+                                                const content = btoa(JSON.stringify(events, null, 2));
+
+                                                const response = await fetch(API_URL, {
+                                                                      method: 'PUT',
+                                                                      headers: {
+                                                                                                'Authorization': `token ${GITHUB_TOKEN}`,
+                                                                                                'Accept': 'application/vnd.github.v3+json',
+                                                                                                'Content-Type': 'application/json'
+                                                                        },
+                                                                      body: JSON.stringify({
+                                                                                                message: 'Update events from web dashboard',
+                                                                                                content: content,
+                                                                                                sha: fileSha
+                                                                        })
+                                                });
+
+                                                if (!response.ok) {
+                                                                      const errorData = await response.json();
+                                                                      throw new Error(errorData.message || 'Failed to save events');
+                                                }
+
+                                                const data = await response.json();
+                                                fileSha = data.content.sha;
+
+                              } catch (error) {
+                                                showStatus('Error saving events: ' + error.message, 'error');
+                                                console.error(error);
+                                                throw error;
+                              }
+                }
+
+                function clearForm() {
+                              document.getElementById('eventForm').reset();
+                }
+
+                function showStatus(message, type) {
+                              const status = document.getElementById('status');
+                              status.textContent = message;
+                              status.className = `status show ${type}`;
+
+                              setTimeout(() => {
+                                                status.classList.remove('show');
+                              }, 5000);
+                }
+      </script>
+  </body>
+</html>html>
+      </script></h1>
+  </body>
+      </style></title>
+  </head>
